@@ -1,4 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+// @ts-ignore
+import { initializeApp } from "firebase/app";
+// @ts-ignore
+import { getDatabase, ref, onValue, set } from "firebase/database";
 
 interface WebsiteContent {
   // Header & Branding
@@ -87,6 +91,19 @@ const defaultContent: WebsiteContent = {
   cashAccepted: true
 };
 
+const firebaseConfig = {
+  apiKey: "AIzaSyB8jGQuEj0G73Qnp1PMDob6MdrA9UcZnWw",
+  authDomain: "eltorky-1.firebaseapp.com",
+  databaseURL: "https://eltorky-1-default-rtdb.firebaseio.com",
+  projectId: "eltorky-1",
+  storageBucket: "eltorky-1.firebasestorage.app",
+  messagingSenderId: "913258990761",
+  appId: "1:913258990761:web:f5fa8deea518210f47adb8",
+  measurementId: "G-74YP8VJJLV"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
 const ContentContext = createContext<ContentContextType | undefined>(undefined);
 
 export const useContent = () => {
@@ -98,27 +115,24 @@ export const useContent = () => {
 };
 
 export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [content, setContent] = useState<WebsiteContent>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('websiteContent');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        // تأكد من وجود كل القيم الافتراضية إذا كانت ناقصة
-        return { ...defaultContent, ...parsed };
-      }
-    }
-    return defaultContent;
-  });
-  
+  const [content, setContent] = useState<WebsiteContent>(defaultContent);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // Save content to localStorage whenever it changes
+  // جلب البيانات من Firebase عند تحميل الموقع
   useEffect(() => {
-    localStorage.setItem('websiteContent', JSON.stringify(content));
-  }, [content]);
+    const contentRef = ref(db, 'websiteContent');
+    const unsubscribe = onValue(contentRef, (snapshot: any) => {
+      const data = snapshot.val();
+      if (data) setContent({ ...defaultContent, ...data });
+    });
+    return () => unsubscribe();
+  }, []);
 
+  // تحديث البيانات في Firebase عند التعديل من لوحة التحكم
   const updateContent = (updates: Partial<WebsiteContent>) => {
-    setContent(prev => ({ ...prev, ...updates }));
+    const newContent = { ...content, ...updates };
+    setContent(newContent);
+    set(ref(db, 'websiteContent'), newContent);
   };
 
   const login = (password: string): boolean => {
