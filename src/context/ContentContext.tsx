@@ -99,8 +99,15 @@ export const useContent = () => {
 
 export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [content, setContent] = useState<WebsiteContent>(() => {
-    const saved = localStorage.getItem('websiteContent');
-    return saved ? JSON.parse(saved) : defaultContent;
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('websiteContent');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        // تأكد من وجود كل القيم الافتراضية إذا كانت ناقصة
+        return { ...defaultContent, ...parsed };
+      }
+    }
+    return defaultContent;
   });
   
   const [isAdmin, setIsAdmin] = useState(false);
