@@ -139,7 +139,6 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
     // كلمة المرور: admin123
     if (password === 'admin123') {
       setIsAdmin(true);
-      localStorage.setItem('isAdmin', 'true');
       return true;
     }
     return false;
@@ -147,15 +146,10 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const logout = () => {
     setIsAdmin(false);
-    localStorage.removeItem('isAdmin');
   };
 
   // Check if user is already logged in
   useEffect(() => {
-    const adminStatus = localStorage.getItem('isAdmin');
-    if (adminStatus === 'true') {
-      setIsAdmin(true);
-    }
   }, []);
 
   return (
