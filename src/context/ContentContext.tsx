@@ -82,11 +82,11 @@ const defaultContent: WebsiteContent = {
     { id: '7', day: 'السبت', isOpen: true, startTime: '09:00', endTime: '20:00' }
   ],
   backgroundImage: '',
-  primaryColor: '#0d47a1', // أزرق غامق للأزرار
-  secondaryColor: '#1565c0', // أزرق متوسط
-  accentColor: '#ff9800', // برتقالي للأزرار الثانوية
-  backgroundColor1: '#f5f5f5', // خلفية فاتحة
-  backgroundColor2: '#e3e3e3', // خلفية ثانوية فاتحة
+  primaryColor: '#1a237e', // أزرق داكن حديث
+  secondaryColor: '#3949ab', // أزرق متوسط متناسق
+  accentColor: '#ffb300', // برتقالي ذهبي
+  backgroundColor1: '#f3f6fd', // خلفية فاتحة مائلة للأزرق
+  backgroundColor2: '#e8eaf6', // خلفية ثانوية فاتحة
   vodafoneNumber: '01234567890',
   cashAccepted: true
 };
@@ -136,8 +136,8 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const login = (password: string): boolean => {
-    // كلمة المرور: admin123
-    if (password === 'admin123') {
+    // كلمة المرور: ahmed1@2h
+    if (password === 'ahmed1@2h') {
       setIsAdmin(true);
       return true;
     }

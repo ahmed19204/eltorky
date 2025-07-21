@@ -48,20 +48,13 @@ const LoginPage: React.FC = () => {
               <label className="block text-white/80 mb-2">كلمة المرور</label>
               <div className="relative">
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400 pr-12"
                   placeholder="أدخل كلمة المرور"
                   required
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60 hover:text-white"
-                >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
               </div>
             </div>
 
@@ -87,7 +80,7 @@ const LoginPage: React.FC = () => {
 
           <div className="mt-6 text-center">
             <p className="text-white/60 text-sm">
-              كلمة المرور الافتراضية: <span className="text-blue-300 font-mono">admin123</span>
+              كلمة المرور الافتراضية: <span className="text-blue-300 font-mono">ahmed1@2h</span>
             </p>
           </div>
         </div>
