@@ -39,19 +39,19 @@ const LoginPage: React.FC = () => {
             >
               <Lock className="w-10 h-10 text-white" />
             </motion.div>
-            <h1 className="text-3xl font-bold text-white mb-2">تسجيل الدخول</h1>
-            <p className="text-white/80">أدخل كلمة المرور للوصول إلى لوحة التحكم</p>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">تسجيل الدخول</h1>
+            <p className="text-gray-900/80">أدخل كلمة المرور للوصول إلى لوحة التحكم</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-white/80 mb-2">كلمة المرور</label>
+              <label className="block text-gray-900/80 mb-2">كلمة المرور</label>
               <div className="relative">
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400 pr-12"
+                  className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-gray-900 placeholder-gray-900/50 focus:outline-none focus:border-blue-400 pr-12"
                   placeholder="أدخل كلمة المرور"
                   required
                 />
@@ -77,12 +77,6 @@ const LoginPage: React.FC = () => {
               دخول
             </motion.button>
           </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-white/60 text-sm">
-              كلمة المرور الافتراضية: <span className="text-blue-300 font-mono">ahmed1@2h</span>
-            </p>
-          </div>
         </div>
       </motion.div>
     </div>

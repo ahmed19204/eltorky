@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, Users, Settings, Plus, Trash2, LogOut, FileText, Upload, Eye } from 'lucide-react';
@@ -46,6 +46,9 @@ const AdminPanel: React.FC = () => {
   
   const backgroundFileInputRef = useRef<HTMLInputElement>(null);
   const logoFileInputRef = useRef<HTMLInputElement>(null);
+
+  // 1. أضف state محلي لبيانات المحتوى والألوان:
+  const [localContent, setLocalContent] = useState(content);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -135,6 +138,9 @@ const AdminPanel: React.FC = () => {
     }
   };
 
+  // 4. عند تغيير التبويب أو تحديث content من Firebase، حدث localContent:
+  useEffect(() => { setLocalContent(content); }, [content, activeTab]);
+
   if (!isAdmin) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -147,8 +153,8 @@ const AdminPanel: React.FC = () => {
           >
             <span className="text-white text-2xl">🔒</span>
           </motion.div>
-          <h2 className="text-2xl font-bold text-white mb-4">غير مصرح لك بالوصول</h2>
-          <p className="text-white/80 mb-6">يرجى تسجيل الدخول أولاً</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">غير مصرح لك بالوصول</h2>
+          <p className="text-gray-900/80 mb-6">يرجى تسجيل الدخول أولاً</p>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -171,8 +177,8 @@ const AdminPanel: React.FC = () => {
       >
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-4xl font-bold text-white mb-2">لوحة التحكم</h1>
-            <p className="text-white/80">إدارة الحجوزات والمواعيد والمحتوى</p>
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">لوحة التحكم</h1>
+            <p className="text-gray-900/80">إدارة الحجوزات والمواعيد والمحتوى</p>
           </div>
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -204,7 +210,7 @@ const AdminPanel: React.FC = () => {
                   className={`flex items-center space-x-2 space-x-reverse px-6 py-3 rounded-md transition-all ${
                     activeTab === tab.id
                       ? 'bg-white/20 text-white shadow-lg'
-                      : 'text-white/80 hover:text-white hover:bg-white/10'
+                      : 'text-gray-900/80 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -225,11 +231,11 @@ const AdminPanel: React.FC = () => {
         >
           {activeTab === 'bookings' && (
             <div>
-              <h2 className="text-2xl font-bold text-white mb-6">الحجوزات</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">الحجوزات</h2>
               <div className="overflow-x-auto">
-                <table className="w-full text-white">
+                <table className="w-full text-gray-900">
                   <thead>
-                    <tr className="border-b border-white/20">
+                    <tr className="border-b border-gray-900/20">
                       <th className="text-right py-3">الاسم</th>
                       <th className="text-right py-3">الهاتف</th>
                       <th className="text-right py-3">التاريخ</th>
@@ -245,7 +251,7 @@ const AdminPanel: React.FC = () => {
                         key={booking.id}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="border-b border-white/10 hover:bg-white/5"
+                        className="border-b border-gray-900/10 hover:bg-gray-900/5"
                       >
                         <td className="py-3">{booking.name}</td>
                         <td className="py-3">{booking.phone}</td>
@@ -261,7 +267,7 @@ const AdminPanel: React.FC = () => {
                           <select
                             value={booking.status}
                             onChange={(e) => updateBookingStatus(booking.id, e.target.value as Booking['status'])}
-                            className="bg-white/20 border border-white/30 rounded px-2 py-1 text-sm"
+                            className="bg-white/20 border border-gray-900/30 rounded px-2 py-1 text-sm"
                           >
                             <option value="pending">في الانتظار</option>
                             <option value="confirmed">مؤكد</option>
@@ -279,7 +285,7 @@ const AdminPanel: React.FC = () => {
 
           {activeTab === 'schedule' && (
             <div>
-              <h2 className="text-2xl font-bold text-white mb-6">إدارة أيام العمل</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">إدارة أيام العمل</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {content.workingDays.map((day) => (
                   <motion.div
@@ -292,7 +298,7 @@ const AdminPanel: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-white font-semibold">{day.day}</h3>
+                      <h3 className="text-gray-900 font-semibold">{day.day}</h3>
                       <label className="flex items-center space-x-2 space-x-reverse">
                         <input
                           type="checkbox"
@@ -300,27 +306,27 @@ const AdminPanel: React.FC = () => {
                           onChange={() => toggleWorkingDay(day.id)}
                           className="w-4 h-4"
                         />
-                        <span className="text-white text-sm">مفتوح</span>
+                        <span className="text-gray-900 text-sm">مفتوح</span>
                       </label>
                     </div>
                     {day.isOpen && (
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-white/80 text-sm mb-1">وقت البداية</label>
+                          <label className="block text-gray-900/80 text-sm mb-1">وقت البداية</label>
                           <input
                             type="time"
                             value={day.startTime}
                             onChange={(e) => updateWorkingDay(day.id, 'startTime', e.target.value)}
-                            className="w-full px-3 py-2 bg-white/20 border border-white/30 rounded text-white"
+                            className="w-full px-3 py-2 bg-white/20 border border-gray-900/30 rounded text-gray-900"
                           />
                         </div>
                         <div>
-                          <label className="block text-white/80 text-sm mb-1">وقت النهاية</label>
+                          <label className="block text-gray-900/80 text-sm mb-1">وقت النهاية</label>
                           <input
                             type="time"
                             value={day.endTime}
                             onChange={(e) => updateWorkingDay(day.id, 'endTime', e.target.value)}
-                            className="w-full px-3 py-2 bg-white/20 border border-white/30 rounded text-white"
+                            className="w-full px-3 py-2 bg-white/20 border border-gray-900/30 rounded text-gray-900"
                           />
                         </div>
                       </div>
@@ -333,28 +339,28 @@ const AdminPanel: React.FC = () => {
 
           {activeTab === 'content' && (
             <div>
-              <h2 className="text-2xl font-bold text-white mb-6">إدارة المحتوى</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">إدارة المحتوى</h2>
               
               {/* Site Info */}
               <div className="mb-8">
-                <h3 className="text-xl font-semibold text-white mb-4">معلومات الموقع</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">معلومات الموقع</h3>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-white/80 mb-2">اسم الموقع</label>
+                    <label className="block text-gray-900/80 mb-2">اسم الموقع</label>
                     <input
                       type="text"
-                      value={content.siteName}
-                      onChange={(e) => updateContent({ siteName: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white"
+                      value={localContent.siteName}
+                      onChange={e => setLocalContent({ ...localContent, siteName: e.target.value })}
+                      className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/80 mb-2">وصف الموقع</label>
+                    <label className="block text-gray-900/80 mb-2">وصف الموقع</label>
                     <input
                       type="text"
-                      value={content.siteDescription}
-                      onChange={(e) => updateContent({ siteDescription: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white"
+                      value={localContent.siteDescription}
+                      onChange={e => setLocalContent({ ...localContent, siteDescription: e.target.value })}
+                      className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                     />
                   </div>
                 </div>
@@ -362,33 +368,33 @@ const AdminPanel: React.FC = () => {
 
               {/* Contact Info */}
               <div className="mb-8">
-                <h3 className="text-xl font-semibold text-white mb-4">معلومات التواصل</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">معلومات التواصل</h3>
                 <div className="grid md:grid-cols-3 gap-6">
                   <div>
-                    <label className="block text-white/80 mb-2">العنوان</label>
+                    <label className="block text-gray-900/80 mb-2">العنوان</label>
                     <input
                       type="text"
-                      value={content.address}
-                      onChange={(e) => updateContent({ address: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white"
+                      value={localContent.address}
+                      onChange={e => setLocalContent({ ...localContent, address: e.target.value })}
+                      className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/80 mb-2">الهاتف</label>
+                    <label className="block text-gray-900/80 mb-2">الهاتف</label>
                     <input
                       type="tel"
-                      value={content.phone}
-                      onChange={(e) => updateContent({ phone: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white"
+                      value={localContent.phone}
+                      onChange={e => setLocalContent({ ...localContent, phone: e.target.value })}
+                      className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/80 mb-2">البريد الإلكتروني</label>
+                    <label className="block text-gray-900/80 mb-2">البريد الإلكتروني</label>
                     <input
                       type="email"
-                      value={content.email}
-                      onChange={(e) => updateContent({ email: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white"
+                      value={localContent.email}
+                      onChange={e => setLocalContent({ ...localContent, email: e.target.value })}
+                      className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                     />
                   </div>
                 </div>
@@ -396,32 +402,32 @@ const AdminPanel: React.FC = () => {
 
               {/* Services */}
               <div className="mb-8">
-                <h3 className="text-xl font-semibold text-white mb-4">الخدمات</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">الخدمات</h3>
                 
                 {/* Add New Service */}
                 <div className="bg-white/5 rounded-lg p-4 mb-6">
-                  <h4 className="text-white font-semibold mb-4">إضافة خدمة جديدة</h4>
+                  <h4 className="text-gray-900 font-semibold mb-4">إضافة خدمة جديدة</h4>
                   <div className="grid md:grid-cols-4 gap-4">
                     <input
                       type="text"
                       placeholder="اسم الخدمة"
                       value={newService.name}
                       onChange={(e) => setNewService(prev => ({ ...prev, name: e.target.value }))}
-                      className="px-4 py-2 bg-white/20 border border-white/30 rounded text-white"
+                      className="px-4 py-2 bg-white/20 border border-gray-900/30 rounded text-gray-900"
                     />
                     <input
                       type="text"
                       placeholder="السعر"
                       value={newService.price}
                       onChange={(e) => setNewService(prev => ({ ...prev, price: e.target.value }))}
-                      className="px-4 py-2 bg-white/20 border border-white/30 rounded text-white"
+                      className="px-4 py-2 bg-white/20 border border-gray-900/30 rounded text-gray-900"
                     />
                     <input
                       type="text"
                       placeholder="المدة"
                       value={newService.duration}
                       onChange={(e) => setNewService(prev => ({ ...prev, duration: e.target.value }))}
-                      className="px-4 py-2 bg-white/20 border border-white/30 rounded text-white"
+                      className="px-4 py-2 bg-white/20 border border-gray-900/30 rounded text-gray-900"
                     />
                     <motion.button
                       whileHover={{ scale: 1.02 }}
@@ -443,19 +449,19 @@ const AdminPanel: React.FC = () => {
                           type="text"
                           value={service.name}
                           onChange={(e) => updateService(service.id, 'name', e.target.value)}
-                          className="px-4 py-2 bg-white/20 border border-white/30 rounded text-white"
+                          className="px-4 py-2 bg-white/20 border border-gray-900/30 rounded text-gray-900"
                         />
                         <input
                           type="text"
                           value={service.price}
                           onChange={(e) => updateService(service.id, 'price', e.target.value)}
-                          className="px-4 py-2 bg-white/20 border border-white/30 rounded text-white"
+                          className="px-4 py-2 bg-white/20 border border-gray-900/30 rounded text-gray-900"
                         />
                         <input
                           type="text"
                           value={service.duration}
                           onChange={(e) => updateService(service.id, 'duration', e.target.value)}
-                          className="px-4 py-2 bg-white/20 border border-white/30 rounded text-white"
+                          className="px-4 py-2 bg-white/20 border border-gray-900/30 rounded text-gray-900"
                         />
                         <motion.button
                           whileHover={{ scale: 1.05 }}
@@ -473,146 +479,146 @@ const AdminPanel: React.FC = () => {
 
               {/* Colors Management */}
               <div className="mb-8">
-                <h3 className="text-xl font-semibold text-white mb-4">ألوان الموقع</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">ألوان الموقع</h3>
                 <div className="bg-white/5 rounded-lg p-6">
                   <div className="grid md:grid-cols-3 gap-6">
                     <div>
-                      <label className="block text-white/80 mb-2">اللون الأساسي</label>
+                      <label className="block text-gray-900/80 mb-2">اللون الأساسي</label>
                       <div className="flex items-center space-x-3 space-x-reverse">
                         <input
                           type="color"
-                          value={content.primaryColor}
-                          onChange={(e) => updateContent({ primaryColor: e.target.value })}
-                          className="w-12 h-12 rounded-lg border-2 border-white/30 cursor-pointer"
+                          value={localContent.primaryColor}
+                          onChange={e => setLocalContent({ ...localContent, primaryColor: e.target.value })}
+                          className="w-12 h-12 rounded-lg border-2 border-gray-900/30 cursor-pointer"
                         />
                         <input
                           type="text"
-                          value={content.primaryColor}
-                          onChange={(e) => updateContent({ primaryColor: e.target.value })}
-                          className="flex-1 px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white font-mono"
+                          value={localContent.primaryColor}
+                          onChange={e => setLocalContent({ ...localContent, primaryColor: e.target.value })}
+                          className="flex-1 px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900 font-mono"
                           placeholder="#007bff"
                         />
                       </div>
-                      <p className="text-white/60 text-sm mt-1">يستخدم للأزرار والعناصر الأساسية</p>
+                      <p className="text-gray-900/60 text-sm mt-1">يستخدم للأزرار والعناصر الأساسية</p>
                     </div>
                     
                     <div>
-                      <label className="block text-white/80 mb-2">اللون الثانوي</label>
+                      <label className="block text-gray-900/80 mb-2">اللون الثانوي</label>
                       <div className="flex items-center space-x-3 space-x-reverse">
                         <input
                           type="color"
-                          value={content.secondaryColor}
-                          onChange={(e) => updateContent({ secondaryColor: e.target.value })}
-                          className="w-12 h-12 rounded-lg border-2 border-white/30 cursor-pointer"
+                          value={localContent.secondaryColor}
+                          onChange={e => setLocalContent({ ...localContent, secondaryColor: e.target.value })}
+                          className="w-12 h-12 rounded-lg border-2 border-gray-900/30 cursor-pointer"
                         />
                         <input
                           type="text"
-                          value={content.secondaryColor}
-                          onChange={(e) => updateContent({ secondaryColor: e.target.value })}
-                          className="flex-1 px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white font-mono"
+                          value={localContent.secondaryColor}
+                          onChange={e => setLocalContent({ ...localContent, secondaryColor: e.target.value })}
+                          className="flex-1 px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900 font-mono"
                           placeholder="#6c757d"
                         />
                       </div>
-                      <p className="text-white/60 text-sm mt-1">يستخدم للنصوص الثانوية</p>
+                      <p className="text-gray-900/60 text-sm mt-1">يستخدم للنصوص الثانوية</p>
                     </div>
                     
                     <div>
-                      <label className="block text-white/80 mb-2">لون التمييز</label>
+                      <label className="block text-gray-900/80 mb-2">لون التمييز</label>
                       <div className="flex items-center space-x-3 space-x-reverse">
                         <input
                           type="color"
-                          value={content.accentColor}
-                          onChange={(e) => updateContent({ accentColor: e.target.value })}
-                          className="w-12 h-12 rounded-lg border-2 border-white/30 cursor-pointer"
+                          value={localContent.accentColor}
+                          onChange={e => setLocalContent({ ...localContent, accentColor: e.target.value })}
+                          className="w-12 h-12 rounded-lg border-2 border-gray-900/30 cursor-pointer"
                         />
                         <input
                           type="text"
-                          value={content.accentColor}
-                          onChange={(e) => updateContent({ accentColor: e.target.value })}
-                          className="flex-1 px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white font-mono"
+                          value={localContent.accentColor}
+                          onChange={e => setLocalContent({ ...localContent, accentColor: e.target.value })}
+                          className="flex-1 px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900 font-mono"
                           placeholder="#28a745"
                         />
                       </div>
-                      <p className="text-white/60 text-sm mt-1">يستخدم للعناصر المميزة</p>
+                      <p className="text-gray-900/60 text-sm mt-1">يستخدم للعناصر المميزة</p>
                     </div>
                   </div>
                   
                   {/* Background Colors */}
                   <div className="mt-6">
-                    <h4 className="text-white font-semibold mb-4">ألوان خلفية الموقع</h4>
+                    <h4 className="text-gray-900 font-semibold mb-4">ألوان خلفية الموقع</h4>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-white/80 mb-2">اللون الأول للخلفية</label>
+                        <label className="block text-gray-900/80 mb-2">اللون الأول للخلفية</label>
                         <div className="flex items-center space-x-3 space-x-reverse">
                           <input
                             type="color"
-                            value={content.backgroundColor1}
-                            onChange={(e) => updateContent({ backgroundColor1: e.target.value })}
-                            className="w-12 h-12 rounded-lg border-2 border-white/30 cursor-pointer"
+                            value={localContent.backgroundColor1}
+                            onChange={e => setLocalContent({ ...localContent, backgroundColor1: e.target.value })}
+                            className="w-12 h-12 rounded-lg border-2 border-gray-900/30 cursor-pointer"
                           />
                           <input
                             type="text"
-                            value={content.backgroundColor1}
-                            onChange={(e) => updateContent({ backgroundColor1: e.target.value })}
-                            className="flex-1 px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white font-mono"
+                            value={localContent.backgroundColor1}
+                            onChange={e => setLocalContent({ ...localContent, backgroundColor1: e.target.value })}
+                            className="flex-1 px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900 font-mono"
                             placeholder="#667eea"
                           />
                         </div>
-                        <p className="text-white/60 text-sm mt-1">اللون الأول في التدرج</p>
+                        <p className="text-gray-900/60 text-sm mt-1">اللون الأول في التدرج</p>
                       </div>
                       
                       <div>
-                        <label className="block text-white/80 mb-2">اللون الثاني للخلفية</label>
+                        <label className="block text-gray-900/80 mb-2">اللون الثاني للخلفية</label>
                         <div className="flex items-center space-x-3 space-x-reverse">
                           <input
                             type="color"
-                            value={content.backgroundColor2}
-                            onChange={(e) => updateContent({ backgroundColor2: e.target.value })}
-                            className="w-12 h-12 rounded-lg border-2 border-white/30 cursor-pointer"
+                            value={localContent.backgroundColor2}
+                            onChange={e => setLocalContent({ ...localContent, backgroundColor2: e.target.value })}
+                            className="w-12 h-12 rounded-lg border-2 border-gray-900/30 cursor-pointer"
                           />
                           <input
                             type="text"
-                            value={content.backgroundColor2}
-                            onChange={(e) => updateContent({ backgroundColor2: e.target.value })}
-                            className="flex-1 px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white font-mono"
+                            value={localContent.backgroundColor2}
+                            onChange={e => setLocalContent({ ...localContent, backgroundColor2: e.target.value })}
+                            className="flex-1 px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900 font-mono"
                             placeholder="#764ba2"
                           />
                         </div>
-                        <p className="text-white/60 text-sm mt-1">اللون الثاني في التدرج</p>
+                        <p className="text-gray-900/60 text-sm mt-1">اللون الثاني في التدرج</p>
                       </div>
                     </div>
                   </div>
                   
                   {/* Color Preview */}
                   <div className="mt-6 p-4 bg-white/10 rounded-lg">
-                    <h4 className="text-white font-semibold mb-3">معاينة الألوان</h4>
+                    <h4 className="text-gray-900 font-semibold mb-3">معاينة الألوان</h4>
                     <div className="flex items-center space-x-4 space-x-reverse flex-wrap">
                       <div 
-                        className="w-8 h-8 rounded-full border-2 border-white/30"
-                        style={{ backgroundColor: content.primaryColor }}
+                        className="w-8 h-8 rounded-full border-2 border-gray-900/30"
+                        style={{ backgroundColor: localContent.primaryColor }}
                       ></div>
-                      <span className="text-white/80">أساسي</span>
+                      <span className="text-gray-900/80">أساسي</span>
                       
                       <div 
-                        className="w-8 h-8 rounded-full border-2 border-white/30"
-                        style={{ backgroundColor: content.secondaryColor }}
+                        className="w-8 h-8 rounded-full border-2 border-gray-900/30"
+                        style={{ backgroundColor: localContent.secondaryColor }}
                       ></div>
-                      <span className="text-white/80">ثانوي</span>
+                      <span className="text-gray-900/80">ثانوي</span>
                       
                       <div 
-                        className="w-8 h-8 rounded-full border-2 border-white/30"
-                        style={{ backgroundColor: content.accentColor }}
+                        className="w-8 h-8 rounded-full border-2 border-gray-900/30"
+                        style={{ backgroundColor: localContent.accentColor }}
                       ></div>
-                      <span className="text-white/80">تمييز</span>
+                      <span className="text-gray-900/80">تمييز</span>
                       
                       <div className="flex items-center space-x-2 space-x-reverse">
                         <div 
-                          className="w-8 h-4 rounded border-2 border-white/30"
+                          className="w-8 h-4 rounded border-2 border-gray-900/30"
                           style={{ 
-                            background: `linear-gradient(135deg, ${content.backgroundColor1} 0%, ${content.backgroundColor2} 100%)`
+                            background: `linear-gradient(135deg, ${localContent.backgroundColor1} 0%, ${localContent.backgroundColor2} 100%)`
                           }}
                         ></div>
-                        <span className="text-white/80">خلفية</span>
+                        <span className="text-gray-900/80">خلفية</span>
                       </div>
                     </div>
                   </div>
@@ -623,7 +629,7 @@ const AdminPanel: React.FC = () => {
               <div className="space-y-8">
                 {/* Logo Image */}
                 <div>
-                  <h3 className="text-xl font-semibold text-white mb-4">لوجو الموقع</h3>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-4">لوجو الموقع</h3>
                   <div className="bg-white/5 rounded-lg p-6">
                     <div className="flex items-center space-x-4 space-x-reverse mb-4">
                       <motion.button
@@ -667,13 +673,13 @@ const AdminPanel: React.FC = () => {
                     )}
                     
                     <div className="mt-4">
-                      <label className="block text-white/80 mb-2">أو أدخل رابط اللوجو</label>
+                      <label className="block text-gray-900/80 mb-2">أو أدخل رابط اللوجو</label>
                       <input
                         type="url"
                         value={content.logoImage}
                         onChange={(e) => updateContent({ logoImage: e.target.value })}
                         placeholder="https://example.com/logo.png"
-                        className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white"
+                        className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                       />
                     </div>
                   </div>
@@ -681,7 +687,7 @@ const AdminPanel: React.FC = () => {
 
                 {/* Background Image */}
                 <div>
-                  <h3 className="text-xl font-semibold text-white mb-4">صورة الخلفية</h3>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-4">صورة الخلفية</h3>
                   <div className="bg-white/5 rounded-lg p-6">
                     <div className="flex items-center space-x-4 space-x-reverse mb-4">
                       <motion.button
@@ -725,15 +731,15 @@ const AdminPanel: React.FC = () => {
                     )}
                     
                     <div className="mt-4">
-                      <label className="block text-white/80 mb-2">أو أدخل رابط صورة الخلفية</label>
+                      <label className="block text-gray-900/80 mb-2">أو أدخل رابط صورة الخلفية</label>
                       <input
                         type="url"
                         value={content.backgroundImage}
                         onChange={(e) => updateContent({ backgroundImage: e.target.value })}
                         placeholder="https://example.com/background.jpg"
-                        className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white"
+                        className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                       />
-                      <p className="text-white/60 text-sm mt-2">اترك الحقل فارغاً لاستخدام الخلفية الافتراضية</p>
+                      <p className="text-gray-900/60 text-sm mt-2">اترك الحقل فارغاً لاستخدام الخلفية الافتراضية</p>
                     </div>
                   </div>
                 </div>
@@ -743,15 +749,15 @@ const AdminPanel: React.FC = () => {
 
           {activeTab === 'settings' && (
             <div>
-              <h2 className="text-2xl font-bold text-white mb-6">الإعدادات</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">الإعدادات</h2>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-white/80 mb-2">رقم فودافون كاش</label>
+                  <label className="block text-gray-900/80 mb-2">رقم فودافون كاش</label>
                   <input
                     type="tel"
-                    value={content.vodafoneNumber}
-                    onChange={(e) => updateContent({ vodafoneNumber: e.target.value })}
-                    className="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white"
+                    value={localContent.vodafoneNumber}
+                    onChange={e => setLocalContent({ ...localContent, vodafoneNumber: e.target.value })}
+                    className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                     placeholder="01xxxxxxxxx"
                   />
                 </div>
@@ -759,22 +765,32 @@ const AdminPanel: React.FC = () => {
                   <input
                     type="checkbox"
                     id="cashAccepted"
-                    checked={content.cashAccepted}
-                    onChange={(e) => updateContent({ cashAccepted: e.target.checked })}
+                    checked={localContent.cashAccepted}
+                    onChange={e => setLocalContent({ ...localContent, cashAccepted: e.target.checked })}
                     className="w-5 h-5"
                   />
-                  <label htmlFor="cashAccepted" className="text-white">قبول الدفع كاش</label>
+                  <label htmlFor="cashAccepted" className="text-gray-900">قبول الدفع كاش</label>
                 </div>
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => updateContent(content)}
+                  onClick={() => updateContent(localContent)}
                   className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold"
                 >
                   حفظ الإعدادات
                 </motion.button>
               </div>
             </div>
+          )}
+          {activeTab === 'content' && (
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => updateContent(localContent)}
+              className="mt-8 w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-4 rounded-lg text-xl font-bold shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              حفظ التعديلات
+            </motion.button>
           )}
         </motion.div>
       </motion.div>

@@ -82,11 +82,11 @@ const defaultContent: WebsiteContent = {
     { id: '7', day: 'السبت', isOpen: true, startTime: '09:00', endTime: '20:00' }
   ],
   backgroundImage: '',
-  primaryColor: '#1a237e', // أزرق داكن حديث
-  secondaryColor: '#3949ab', // أزرق متوسط متناسق
+  primaryColor: '#1a237e', // أزرق داكن للأزرار
+  secondaryColor: '#3949ab', // أزرق متوسط
   accentColor: '#ffb300', // برتقالي ذهبي
-  backgroundColor1: '#f3f6fd', // خلفية فاتحة مائلة للأزرق
-  backgroundColor2: '#e8eaf6', // خلفية ثانوية فاتحة
+  backgroundColor1: '#cfe811', // خلفية أولى حسب طلب المستخدم
+  backgroundColor2: '#c157aa', // خلفية ثانية حسب طلب المستخدم
   vodafoneNumber: '01234567890',
   cashAccepted: true
 };

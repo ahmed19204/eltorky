@@ -43,7 +43,7 @@ const Header: React.FC = () => {
                 <Scissors className="w-6 h-6 text-white" />
               </div>
             )}
-            <Link to="/" className="text-2xl font-bold text-white hover:text-primary transition-colors">
+            <Link to="/" className="text-2xl font-bold text-gray-900 hover:text-primary transition-colors">
               {content.siteName}
             </Link>
           </motion.div>
@@ -64,8 +64,8 @@ const Header: React.FC = () => {
                     to={item.path}
                     className={`flex items-center space-x-2 space-x-reverse px-4 py-2 rounded-lg transition-all duration-300 ${
                       isActive
-                        ? 'bg-white/20 text-white shadow-lg'
-                        : 'text-white/80 hover:text-white hover:bg-white/10'
+                        ? 'bg-white/20 text-gray-900 shadow-lg'
+                        : 'text-gray-900/80 hover:text-gray-900 hover:bg-white/10'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -80,7 +80,7 @@ const Header: React.FC = () => {
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={toggleMobileMenu}
-            className="md:hidden p-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors"
+            className="md:hidden p-2 rounded-lg bg-white/10 text-gray-900 hover:bg-white/20 transition-colors"
           >
             {isMobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -114,8 +114,8 @@ const Header: React.FC = () => {
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={`flex items-center space-x-3 space-x-reverse px-4 py-3 rounded-lg transition-all duration-300 ${
                         isActive
-                          ? 'bg-white/20 text-white'
-                          : 'text-white/80 hover:text-white hover:bg-white/10'
+                          ? 'bg-white/20 text-gray-900'
+                          : 'text-gray-900/80 hover:text-gray-900 hover:bg-white/10'
                       }`}
                     >
                       <Icon className="w-5 h-5" />
