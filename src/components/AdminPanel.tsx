@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, Users, Settings, Plus, Trash2, LogOut, FileText, Upload, Eye } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
-import { getDatabase, ref, onValue } from "firebase/database";
+import { getDatabase, ref, onValue, update } from "firebase/database";
 
 interface Booking {
   id: string;
@@ -53,9 +53,8 @@ const AdminPanel: React.FC = () => {
   };
 
   const updateBookingStatus = (id: string, status: Booking['status']) => {
-    setBookings(prev => prev.map(booking => 
-      booking.id === id ? { ...booking, status } : booking
-    ));
+    const db = getDatabase();
+    update(ref(db, `bookings/${id}`), { status });
   };
 
   const toggleWorkingDay = (id: string) => {
