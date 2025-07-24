@@ -53,7 +53,7 @@ interface WorkingDay {
 
 interface ContentContextType {
   content: WebsiteContent;
-  updateContent: (updates: Partial<WebsiteContent>) => void;
+  updateContent: (content: WebsiteContent) => void;
   isAdmin: boolean;
   login: (password: string) => boolean;
   logout: () => void;
@@ -123,14 +123,14 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const contentRef = ref(db, 'websiteContent');
     const unsubscribe = onValue(contentRef, (snapshot: any) => {
       const data = snapshot.val();
-      if (data) setContent({ ...defaultContent, ...data });
+      if (data) setContent(data); // بدون دمج مع defaultContent
+      else setContent(defaultContent);
     });
     return () => unsubscribe();
   }, []);
 
   // تحديث البيانات في Firebase عند التعديل من لوحة التحكم
-  const updateContent = (updates: Partial<WebsiteContent>) => {
-    const newContent = { ...content, ...updates };
+  const updateContent = (newContent: WebsiteContent) => {
     setContent(newContent);
     set(ref(db, 'websiteContent'), newContent);
   };

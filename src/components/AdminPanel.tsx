@@ -61,14 +61,14 @@ const AdminPanel: React.FC = () => {
     const updatedDays = content.workingDays.map(day => 
       day.id === id ? { ...day, isOpen: !day.isOpen } : day
     );
-    updateContent({ workingDays: updatedDays });
+    updateContent({ ...content, workingDays: updatedDays });
   };
 
   const updateWorkingDay = (id: string, field: string, value: string) => {
     const updatedDays = content.workingDays.map(day => 
       day.id === id ? { ...day, [field]: value } : day
     );
-    updateContent({ workingDays: updatedDays });
+    updateContent({ ...content, workingDays: updatedDays });
   };
 
   const addService = () => {
@@ -79,20 +79,20 @@ const AdminPanel: React.FC = () => {
         price: newService.price,
         duration: newService.duration
       };
-      updateContent({ services: [...content.services, service] });
+      updateContent({ ...content, services: [...content.services, service] });
       setNewService({ name: '', price: '', duration: '' });
     }
   };
 
   const removeService = (id: string) => {
-    updateContent({ services: content.services.filter(s => s.id !== id) });
+    updateContent({ ...content, services: content.services.filter(s => s.id !== id) });
   };
 
   const updateService = (id: string, field: string, value: string) => {
     const updatedServices = content.services.map(service => 
       service.id === id ? { ...service, [field]: value } : service
     );
-    updateContent({ services: updatedServices });
+    updateContent({ ...content, services: updatedServices });
   };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>, type: 'background' | 'logo') => {
@@ -102,9 +102,9 @@ const AdminPanel: React.FC = () => {
       reader.onload = (e) => {
         const imageUrl = e.target?.result as string;
         if (type === 'background') {
-          updateContent({ backgroundImage: imageUrl });
+          updateContent({ ...content, backgroundImage: imageUrl });
         } else {
-          updateContent({ logoImage: imageUrl });
+          updateContent({ ...content, logoImage: imageUrl });
         }
       };
       reader.readAsDataURL(file);
@@ -669,7 +669,7 @@ const AdminPanel: React.FC = () => {
                       <input
                         type="url"
                         value={content.logoImage}
-                        onChange={(e) => updateContent({ logoImage: e.target.value })}
+                        onChange={(e) => updateContent({ ...content, logoImage: e.target.value })}
                         placeholder="https://example.com/logo.png"
                         className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                       />
@@ -727,7 +727,7 @@ const AdminPanel: React.FC = () => {
                       <input
                         type="url"
                         value={content.backgroundImage}
-                        onChange={(e) => updateContent({ backgroundImage: e.target.value })}
+                        onChange={(e) => updateContent({ ...content, backgroundImage: e.target.value })}
                         placeholder="https://example.com/background.jpg"
                         className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                       />
