@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, Users, Settings, Plus, Trash2, LogOut, FileText, Upload, Eye } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { getDatabase, ref, onValue } from "firebase/database";
 
 interface Booking {
   id: string;
@@ -18,26 +19,7 @@ const AdminPanel: React.FC = () => {
   const { content, updateContent, isAdmin, logout } = useContent();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'bookings' | 'schedule' | 'content' | 'settings'>('bookings');
-  const [bookings, setBookings] = useState<Booking[]>([
-    {
-      id: '1',
-      name: 'أحمد محمد',
-      phone: '01234567890',
-      date: '2024-01-15',
-      time: '10:00',
-      service: 'حلاقة شعر ولحية',
-      status: 'confirmed'
-    },
-    {
-      id: '2',
-      name: 'محمد علي',
-      phone: '01234567891',
-      date: '2024-01-15',
-      time: '11:30',
-      service: 'حلاقة شعر',
-      status: 'pending'
-    }
-  ]);
+  const [bookings, setBookings] = useState<Booking[]>([]);
 
   const [editingService, setEditingService] = useState<string | null>(null);
   const [newService, setNewService] = useState({ name: '', price: '', duration: '' });
@@ -140,6 +122,17 @@ const AdminPanel: React.FC = () => {
 
   // 4. عند تغيير التبويب أو تحديث content من Firebase، حدث localContent:
   useEffect(() => { setLocalContent(content); }, [content, activeTab]);
+
+  useEffect(() => {
+    const db = getDatabase();
+    const bookingsRef = ref(db, 'bookings');
+    const unsubscribe = onValue(bookingsRef, (snapshot) => {
+      const data = snapshot.val() || {};
+      const bookingsList = Object.entries(data).map(([id, value]: any) => ({ id, ...value }));
+      setBookings(bookingsList);
+    });
+    return () => unsubscribe();
+  }, []);
 
   if (!isAdmin) {
     return (

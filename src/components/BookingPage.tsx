@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, User, MapPin, Phone, CreditCard, CheckCircle, Scissors } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { getDatabase, ref, push } from "firebase/database";
 
 interface BookingForm {
   name: string;
@@ -43,7 +44,9 @@ const BookingPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // هنا يمكن إضافة منطق حفظ البيانات
+    // حفظ بيانات الحجز في Firebase
+    const db = getDatabase();
+    push(ref(db, 'bookings'), formData);
     setIsSubmitted(true);
   };
 
