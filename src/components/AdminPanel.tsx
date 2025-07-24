@@ -300,6 +300,15 @@ const AdminPanel: React.FC = () => {
                         />
                         <span className="text-gray-900 text-sm">مفتوح</span>
                       </label>
+                      <button
+                        className="ml-2 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                        onClick={() => {
+                          const updatedDays = content.workingDays.filter(d => d.id !== day.id);
+                          updateContent({ ...content, workingDays: updatedDays });
+                        }}
+                      >
+                        حذف اليوم
+                      </button>
                     </div>
                     {day.isOpen && (
                       <div className="grid grid-cols-2 gap-4">
@@ -345,6 +354,12 @@ const AdminPanel: React.FC = () => {
                       onChange={e => setLocalContent({ ...localContent, siteName: e.target.value })}
                       className="w-full px-4 py-3 bg-white/20 border border-gray-900/30 rounded-lg text-gray-900"
                     />
+                    <button
+                      className="ml-2 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                      onClick={() => setLocalContent({ ...localContent, siteName: "" })}
+                    >
+                      حذف
+                    </button>
                   </div>
                   <div>
                     <label className="block text-gray-900/80 mb-2">وصف الموقع</label>
@@ -661,6 +676,12 @@ const AdminPanel: React.FC = () => {
                           alt="Logo Preview" 
                           className="max-w-xs max-h-32 object-contain mx-auto"
                         />
+                        <button
+                          className="mt-2 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+                          onClick={() => updateContent({ ...content, logoImage: "" })}
+                        >
+                          حذف اللوجو
+                        </button>
                       </div>
                     )}
                     
@@ -719,6 +740,12 @@ const AdminPanel: React.FC = () => {
                           alt="Background Preview" 
                           className="w-full max-h-64 object-cover rounded-lg"
                         />
+                        <button
+                          className="mt-2 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+                          onClick={() => updateContent({ ...content, backgroundImage: "" })}
+                        >
+                          حذف الخلفية
+                        </button>
                       </div>
                     )}
                     
