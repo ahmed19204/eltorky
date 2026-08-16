@@ -1,182 +1,47 @@
-# 🪒 Eltorky - موقع حجز حلاق
+# Eltorky — Appointment Management Web Application
 
-موقع احترافي لحجز مواعيد الحلاق مع لوحة تحكم متكاملة وإدارة محتوى ديناميكية.
+Eltorky is a TypeScript web application designed around customer appointment booking and configurable business content. The project combines a responsive booking experience with administrative interfaces for content, service, and schedule management.
 
-## ✨ الميزات
+## What It Demonstrates
 
-### 🎨 **إدارة المحتوى الديناميكية**
-- تغيير ألوان الموقع (أساسي، ثانوي، تمييز)
-- تغيير ألوان خلفية الموقع
-- رفع وتغيير اللوجو
-- رفع وتغيير صورة الخلفية
-- إدارة الخدمات والأسعار
-- إدارة أوقات العمل
+- Component-based frontend development with React and TypeScript.
+- Booking-oriented user flows for mobile and desktop users.
+- Administrative interfaces for content, branding, services, prices, and availability.
+- Client-side routing, responsive design, and reusable interface components.
+- Firebase integration for application data and synchronised content where configured.
 
-### 📱 **تصميم متجاوب**
-- متوافق مع الهاتف والكمبيوتر
-- قائمة منسدلة للهواتف
-- مقاسات متجاوبة
-- تجربة مستخدم ممتازة
+## Technology
 
-### 🔐 **لوحة تحكم آمنة**
-- حماية بكلمة مرور
-- إدارة الحجوزات
-- إدارة المواعيد
-- إعدادات الدفع
+| Area | Technology |
+|---|---|
+| Frontend | React, TypeScript, Tailwind CSS |
+| Interaction | React Router, Framer Motion, Lucide icons |
+| Data integration | Firebase services where configured |
+| Delivery | Modern Node.js development and production build workflow |
 
-### 💳 **نظام دفع متكامل**
-- دفع كاش
-- فودافون كاش
-- إدارة معلومات الدفع
+## Project Structure
 
-## 🚀 التثبيت والتشغيل
-
-### المتطلبات
-- Node.js (الإصدار 16 أو أحدث)
-- npm أو yarn
-
-### خطوات التثبيت
-
-1. **استنساخ المشروع**
-```bash
-git clone [رابط المشروع]
-cd eltorky
+```text
+src/
+├─ components/     # booking, administration, layout, and content components
+├─ context/        # application content state
+├─ App.tsx         # application composition
+└─ index.tsx       # application entry point
 ```
 
-2. **تثبيت المكتبات**
+## Run Locally
+
 ```bash
 npm install
-```
-
-3. **تشغيل المشروع للتطوير**
-```bash
 npm start
 ```
 
-4. **بناء المشروع للإنتاج**
-```bash
-npm run build
-```
+Create and use your own local configuration for any external services. Do not publish administrative passwords, Firebase credentials, payment details, or personal customer data.
 
-## 🌐 الوصول للموقع
+## Project Scope
 
-- **الصفحة الرئيسية:** `http://localhost:3000`
-- **صفحة الحجز:** `http://localhost:3000/booking`
-- **لوحة التحكم:** `http://localhost:3000/admin`
-- **صفحة تسجيل الدخول:** `http://localhost:3000/login`
+Maintained as a personal technical portfolio project by Ahmed Hussien Attia. It demonstrates TypeScript application structure, product-oriented UI flows, configurable content, and responsive frontend development.
 
-## 🔑 معلومات تسجيل الدخول
+## Limitations and Next Steps
 
-- **كلمة المرور الافتراضية:** `admin123`
-
-## 📁 هيكل المشروع
-
-```
-eltorky/
-├── public/
-│   ├── index.html
-│   └── manifest.json
-├── src/
-│   ├── components/
-│   │   ├── AdminPanel.tsx      # لوحة التحكم
-│   │   ├── BackgroundManager.tsx # إدارة الخلفية
-│   │   ├── BookingPage.tsx     # صفحة الحجز
-│   │   ├── ColorManager.tsx    # إدارة الألوان
-│   │   ├── Footer.tsx          # التذييل
-│   │   ├── Header.tsx          # الرأس
-│   │   ├── HomePage.tsx        # الصفحة الرئيسية
-│   │   └── LoginPage.tsx       # صفحة تسجيل الدخول
-│   ├── context/
-│   │   └── ContentContext.tsx  # إدارة المحتوى
-│   ├── App.tsx                 # التطبيق الرئيسي
-│   ├── index.tsx               # نقطة البداية
-│   └── index.css               # الأنماط العامة
-├── package.json
-└── README.md
-```
-
-## 🎨 إدارة الألوان
-
-يمكنك تغيير ألوان الموقع من لوحة التحكم:
-
-1. اذهب للوحة التحكم
-2. اختر تبويب "المحتوى"
-3. ستجد قسم "ألوان الموقع"
-4. يمكنك تغيير:
-   - اللون الأساسي
-   - اللون الثانوي
-   - لون التمييز
-   - ألوان خلفية الموقع
-
-## 🖼️ إدارة الصور
-
-### رفع اللوجو
-1. في لوحة التحكم → المحتوى
-2. اضغط "رفع لوجو جديد"
-3. اختر الصورة من جهازك
-4. اضغط "معاينة" لرؤية النتيجة
-
-### رفع صورة الخلفية
-1. في نفس تبويب المحتوى
-2. اضغط "رفع صورة خلفية جديدة"
-3. اختر الصورة من جهازك
-4. اضغط "معاينة" لرؤية النتيجة
-
-## 🚀 رفع الموقع على الإنترنت
-
-### خيار 1: Vercel (الأسهل)
-1. ارفع الكود على GitHub
-2. اذهب لـ [vercel.com](https://vercel.com)
-3. اربط حساب GitHub
-4. اختر المشروع
-5. اضغط Deploy
-
-### خيار 2: Netlify
-1. ارفع الكود على GitHub
-2. اذهب لـ [netlify.com](https://netlify.com)
-3. اربط حساب GitHub
-4. اختر المشروع
-5. اضغط Deploy
-
-### خيار 3: Firebase Hosting
-1. ثبت Firebase CLI
-2. اتبع التعليمات في [firebase.google.com](https://firebase.google.com)
-
-## 🛠️ التقنيات المستخدمة
-
-- **React 18** - مكتبة واجهة المستخدم
-- **TypeScript** - لغة البرمجة
-- **Tailwind CSS** - إطار العمل للتصميم
-- **Framer Motion** - مكتبة الحركات
-- **React Router** - إدارة المسارات
-- **Lucide React** - الأيقونات
-
-## 📱 التوافق
-
-- ✅ Chrome
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-- ✅ الهواتف الذكية
-- ✅ الأجهزة اللوحية
-
-## 🔧 الأوامر المتاحة
-
-```bash
-npm start          # تشغيل المشروع للتطوير
-npm run build      # بناء المشروع للإنتاج
-npm test           # تشغيل الاختبارات
-npm run eject      # إخراج إعدادات Create React App
-```
-
-## 📞 الدعم
-
-لأي استفسارات أو مشاكل، يمكنك التواصل معنا.
-
-## 📄 الترخيص
-
-هذا المشروع مرخص تحت رخصة MIT.
-
----
-
-**تم تطوير هذا المشروع بـ ❤️ لخدمة عملاء الحلاق** 
+Before a production deployment, authentication, booking persistence, payment handling, and administrator access controls should be independently configured, tested, and reviewed. Future work can add automated tests, server-side validation, role-based administration, and a documented deployment process.
